@@ -31,8 +31,8 @@ def test_home_page():
         # 6. Enter incorrect email address and password
         email_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-email']")
         password_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-password']")
-        email_input.send_keys("noder@gmail.com")
-        password_input.send_keys("s1h2a3r4")
+        email_input.send_keys("invalid-login@example.invalid")
+        password_input.send_keys("intentionally-incorrect-password")
 
         # 7. Click 'login' button
         login_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-button']")

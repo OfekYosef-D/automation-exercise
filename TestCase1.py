@@ -1,3 +1,5 @@
+import os
+
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -8,6 +10,8 @@ from selenium.webdriver.support.ui import Select
 import time
 
 def test_home_page():
+    signup_email = os.environ["AUTOMATION_EXERCISE_SIGNUP_EMAIL"]
+    signup_password = os.environ["AUTOMATION_EXERCISE_SIGNUP_PASSWORD"]
     # 1. Launch browser
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
     driver.maximize_window()
@@ -32,7 +36,7 @@ def test_home_page():
         name_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='signup-name']")
         email_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='signup-email']")
         name_input.send_keys("Yahav")
-        email_input.send_keys("nodernedarim@gmail.com")
+        email_input.send_keys(signup_email)
 
         # 7. Click 'Signup' button
         signup_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='signup-button']")
@@ -45,7 +49,7 @@ def test_home_page():
         # 9. Fill details: Title, Name, Email, Password, Date of birth
         gender_tickbox = driver.find_element(By.ID, "id_gender2").click()
         password_input = driver.find_element(By.ID, "password")
-        password_input.send_keys("s1h2a3r4o5n6")
+        password_input.send_keys(signup_password)
         day_dropdown = Select(driver.find_element(By.ID, "days"))
         month_dropdown = Select(driver.find_element(By.ID, "months"))
         year_dropdown = Select(driver.find_element(By.ID, "years"))

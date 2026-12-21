@@ -1,3 +1,5 @@
+import os
+
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -8,6 +10,8 @@ from selenium.webdriver.support.ui import Select
 import time
 
 def test_home_page():
+    login_email = os.environ["AUTOMATION_EXERCISE_LOGIN_EMAIL"]
+    login_password = os.environ["AUTOMATION_EXERCISE_LOGIN_PASSWORD"]
     # 1. Launch browser
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
     driver.maximize_window()
@@ -31,8 +35,8 @@ def test_home_page():
         # 6. Enter correct email address and password
         email_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-email']")
         password_input = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-password']")
-        email_input.send_keys("noder@gmail.com")
-        password_input.send_keys("s1h2a3r4")
+        email_input.send_keys(login_email)
+        password_input.send_keys(login_password)
 
         # 7. Click 'login' button
         login_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='login-button']")
